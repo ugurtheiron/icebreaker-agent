@@ -15,13 +15,13 @@ from parsers import FinalResponse
 
 DEFAULT_PRODUCT = "chair"
 
-# Promt
-KATEGORY_TEMPLATE = """
+# Prompt
+CATEGORY_TEMPLATE = """
     You are an assistant tasked with classifying product information.
 
     Product: {product}
 
-    Do NOT use any other category suggestion exept the "Categories" list below.
+    Do NOT use any other category suggestion except the "Categories" list below.
     Categories: [
         "Hunting",
         "Athletics",
@@ -101,11 +101,11 @@ KATEGORY_TEMPLATE = """
 
 def build_chain(llm):
     """Prompt | model | Pydantic parser chain that expects a ``product`` input."""
-    kategory_promt = PromptTemplate(
-        input_variables=["product"], template=KATEGORY_TEMPLATE
+    category_prompt = PromptTemplate(
+        input_variables=["product"], template=CATEGORY_TEMPLATE
     )
     parser = PydanticOutputParser(pydantic_object=FinalResponse)
-    return kategory_promt | llm | parser
+    return category_prompt | llm | parser
 
 
 def main(argv=None) -> None:

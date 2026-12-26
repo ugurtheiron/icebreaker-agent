@@ -4,7 +4,7 @@ import pytest
 from langchain_core.output_parsers import PydanticOutputParser
 from pydantic import ValidationError
 
-from ice_breaker_v2 import KATEGORY_TEMPLATE
+from ice_breaker_v2 import CATEGORY_TEMPLATE
 from parsers import ALLOWED_CATEGORIES, Category, CategoryNotFound, FinalResponse
 
 
@@ -37,7 +37,7 @@ def test_not_found_warning_is_parsed_and_unknown_category_is_rejected():
 
 
 def test_prompt_lists_exactly_the_allowed_categories():
-    block = KATEGORY_TEMPLATE.split("Categories: [")[1].split("]")[0]
+    block = CATEGORY_TEMPLATE.split("Categories: [")[1].split("]")[0]
     listed = re.findall(r'"([^"]+)"', block)
 
     assert listed == ALLOWED_CATEGORIES
