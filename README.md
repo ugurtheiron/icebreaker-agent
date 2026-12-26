@@ -8,6 +8,8 @@ A small LangChain project that turns a LinkedIn profile into a short summary and
 
 It was built as a take-home exercise on top of the first part of a public LangChain course (see [Credits](#credits-and-license)).
 
+> **Status:** the Proxycurl API behind `--url` shut down in July 2025, so use `--mock` (bundled synthetic profile, needs an OpenAI key). To try the repository without any key, run `python -m third_parties.linkedin` or `pytest`.
+
 ## What it does
 
 | Entry point | What it does | Needs |
@@ -61,7 +63,7 @@ Run the scripts (each of these needs the keys or services listed in the table ab
 
 ```bash
 python ice_breaker.py --mock                       # summary of the synthetic sample profile
-python ice_breaker.py --url https://www.linkedin.com/in/<handle>/
+python ice_breaker.py --url https://www.linkedin.com/in/<handle>/  # no longer works: Proxycurl was shut down
 python -m agents.linkedin_lookup_agent "Jane Doe"  # finds a LinkedIn URL by name
 python ice_breaker_v2.py "tennis racket"           # product category with local Ollama
 python -m tools.tools https://example.com/product  # Firecrawl extraction
