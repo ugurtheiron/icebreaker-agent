@@ -1,8 +1,8 @@
 firecrawl-py==1.17.0
-langchain==0.3.14
-langchain-community==0.3.14
-langchain-core==0.3.29
-langchain-ollama==0.2.2
+langchain==0.3.30
+langchain-community==0.3.31
+langchain-core==0.3.86
+langchain-ollama==0.2.3
 langchain-openai==0.2.14
 langchainhub==0.1.21
 pydantic==2.14.4
